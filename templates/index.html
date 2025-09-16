@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopzy - AI Shopping Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body class="light-mode">
+  <!-- Animated Background Elements -->
+  <div class="bg-animation">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+    <div class="floating-shape shape-4"></div>
+    <div class="gradient-orb orb-1"></div>
+    <div class="gradient-orb orb-2"></div>
+    <div class="gradient-orb orb-3"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-container">
+      <div class="logo-icon">
+        <i class="fa-solid fa-shopping-bag"></i>
+      </div>
+      <span class="logo-text">Shopzy</span>
+    </div>
+    <div class="nav-icons">
+      <i class="fa-solid fa-house active" id="home-btn"></i>
+      <i class="fa-solid fa-circle-half-stroke" id="settings-btn"></i>
+      <i class="fa-solid fa-circle-info" id="info-btn"></i>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <!-- Hero Section -->
+    <div class="hero" id="home-page">
+      <div class="hero-glow"></div>
+      <div class="circle"></div>
+      <h1>Hi there, <span class="highlight">Shopper</span></h1>
+      <p class="subtitle">How can I help you with your shopping today?</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-glow"></div>
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <h3>Find Products</h3>
+          <p>Search for specific items or browse categories</p>
+        </div>
+        <div class="card">
+          <div class="card-glow"></div>
+          <i class="fa-solid fa-star"></i>
+          <h3>Get Recommendations</h3>
+          <p>Personalized suggestions based on your preferences</p>
+        </div>
+        <div class="card">
+          <div class="card-glow"></div>
+          <i class="fa-solid fa-tag"></i>
+          <h3>Best Deals</h3>
+          <p>Discover today's hottest deals and discounts</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container" id="chat-container" style="display:none;">
+      <div class="chat-header-glow"></div>
+      <h2 class="chat-title">Shopzy</h2>
+      <div class="chat-messages" id="chat-messages">
+        <!-- User and AI messages (including product cards) will appear here -->
+      </div>
+    </div>
+
+    <!-- Input Section -->
+    <form class="input-box" id="chat-form">
+      <div class="input-glow"></div>
+      <input type="text" name="query" id="chat-input" placeholder="Ask me anything..." required>
+      <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+  </div>
+
+  <!-- Info Overlay -->
+  <div class="overlay" id="info-overlay">
+    <div class="overlay-content">
+      <div class="overlay-glow"></div>
+      <h2>About Shopzy</h2>
+      <p>
+<br>Shopping online can be overwhelming—finding the right product or trusting reviews is often tricky. Shopzy solves this by using AI to analyze product details and reviews, providing smart recommendations with direct purchase links.
+
+<br><br>Our system retrieves product data from a database, runs intelligent analysis with vector search, and suggests the best options for you. It's scalable, customizable, and open-source, so any store can integrate it as a plugin and help users find what they really want—faster and easier.</p>
+      <button id="close-info">Close</button>
+    </div>
+  </div>
+</body>
+</html>
