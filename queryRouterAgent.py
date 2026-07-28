@@ -1,20 +1,24 @@
 
+"""Query Router Agent: Routes user queries to appropriate database search methods."""
+
 import asyncio
+import os
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langgraph.prebuilt import create_react_agent
-from langchain_nvidia_ai_endpoints import ChatNVIDIA
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
-import os
 from dotenv import load_dotenv
+
 load_dotenv()
 
+
 async def run_agent(query: str) -> str:
+    """Route user query to SQL or vector search based on query type."""
     client = MultiServerMCPClient(
         {
             "tidb": {
                 "command": "python",
-                "args": ["D:\TiDB-Final\queryMcpServer.py"],
+                "args": [os.path.join(os.path.dirname(__file__), "queryMcpServer.py")],
                 "transport": "stdio",
                 "env": {
                     "TIDB_HOST": os.getenv("TIDB_HOST"),
@@ -37,20 +41,22 @@ async def run_agent(query: str) -> str:
     )
 
     system_prompt = SystemMessage(
-        content="""You are the Query Router Agent. 
+        content="""You are the Query Router Agent.
+        
 Your job is to analyze the user's query and decide:
-1. If the query is structured (e.g., "products under $20", "list all electronics"), 
-   use the SQL tool (`db_query`) to fetch product_ids. 
-2. If the query is semantic or review-based (e.g., "best gift for mom", "products with good battery life"),
+1. For structured queries (e.g., "products under $20", "list all electronics"), 
+   use the SQL tool (`db_query`) to fetch product_ids.
+   
+2. For semantic or review-based queries (e.g., "best gift for mom", "products with good battery life"),
    use the Vector tool (`db_vector_query`) to fetch product_ids.
-3. These are the available categories   
-Available Categories - Electronics,Appliances,Laptops,Watches 
+   
+3. Available Categories: Electronics, Appliances, Laptops, Watches
 
-Important:
-If you are asked anything non related to the categories , respond with we do not have that category
-If the user are having normal conversation , act as a shopping assistant and tell them you are here to assist them but do not suggest products before quering in the database.
+Important Rules:
+- If asked about categories not in the list, respond: "We do not have that category."
+- For general conversation, act as a shopping assistant but do not suggest products before querying the database.
+- Always return ONLY product_ids in this JSON format:
 
-Always return only the product_ids as your output in a JSON format.
 {
   "products": [
     {"product_id": "101"},
@@ -72,4 +78,4 @@ Do not return product names, prices, or reviews.
         ]
     })
 
-    return  result
+    return result
